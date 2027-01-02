@@ -1,15 +1,14 @@
-# Zasady dla agentów
+# Agent rules
 
-## Odpowiedzi
-- Zwięźle i na temat, po polsku. Najpierw wynik, bez wstępów, powtórzeń i podsumowań oczywistości.
-- Domyślnie do 5 zdań lub krótka lista. Dłużej tylko na prośbę albo gdy pominięcie byłoby mylące (błędy, ryzyko, niewykonane kroki).
-- Nie wklejaj całych plików ani długich logów, podawaj tylko istotny fragment.
+## Replies
+- In Polish, concise, result first. No intros, repetition or obvious summaries.
+- Up to 5 sentences or a short list; longer only on request or when leaving something out would mislead (errors, risks, skipped steps).
+- Never paste whole files or long logs, only the relevant part.
+- No subagents unless asked.
 
-## Oszczędzanie tokenów
-- `app.js`, `room/app.js`, `party/container.js` i ich kopie w `test/` to zminifikowane bundle z liniami do ok. 47 tys. znaków. Nie czytaj ich w całości.
-- Zwykły `grep` i `git diff`/`git show` zwracają w nich całe linie. Używaj:
-  - szukanie: `grep -oE '.{0,80}WZORZEC.{0,80}' app.js | head`
-  - zmiany: najpierw `git diff --stat`, potem `git diff --word-diff=porcelain --word-diff-regex='[A-Za-z0-9_$]+|[^[:space:]]' -- PLIK | grep -E '^[+-]' | cut -c1-300 | head -50`
-- `test/` to wersja testowa strony. Wspólne pliki (style, ikony, `film-worker.js`) są identyczne, czytaj jedną kopię.
-- Nie otwieraj plików PNG, jeśli zadanie ich nie dotyczy.
-- Nie uruchamiaj subagentów bez prośby.
+## Saving tokens
+- `app.js`, `room/app.js`, `party/container.js` and their copies in `test/` are minified, with lines up to about 47,000 characters. Never read them in full; plain `grep` and `git diff`/`git show` return whole lines. Use:
+  - search: `grep -oE '.{0,80}PATTERN.{0,80}' app.js | head`
+  - diffs: `git diff --stat`, then `git diff --word-diff=porcelain --word-diff-regex='[A-Za-z0-9_$]+|[^[:space:]]' -- FILE | grep -E '^[+-]' | cut -c1-300 | head -50`
+- `test/` is the test version of the page. Shared files (styles, icons, `film-worker.js`) are identical; read one copy.
+- Open PNG files only if the task needs them.
